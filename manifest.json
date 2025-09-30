@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "name": "AntiRastreamento",
+  "version": "3.0",
+  "description": "Proteção avançada contra rastreamento: bloqueio de cookies, fingerprinting, hijacking e muito mais!",
+  "author": "Beni Sliozbergas",
+  "icons": {
+    "48": "icon.png",
+    "96": "icon.png"
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "cookies",
+    "storage",
+    "tabs",
+    "notifications",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "AntiRastreamento",
+    "default_icon": {
+      "48": "icon.png"
+    }
+  },
+  "web_accessible_resources": [
+    "icon.png"
+  ]
+}
